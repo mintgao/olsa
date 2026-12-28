@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 148" width="680" height="148" fill="none">
+  <rect x="1" y="1" width="678" height="146" rx="24" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- Plan B Modular Aperture Emblem Tile -->
+  <rect x="24" y="22" width="104" height="104" rx="24" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <g transform="translate(26 24) scale(0.78)">
+    <rect x="44" y="20" width="60" height="18" rx="9" fill="#FF4D2A"/>
+    <rect x="90" y="46" width="18" height="60" rx="9" fill="#FAFAFA"/>
+    <rect x="24" y="90" width="60" height="18" rx="9" fill="#FAFAFA"/>
+    <rect x="20" y="22" width="18" height="60" rx="9" fill="#A1A1AA"/>
+  </g>
+
+  <!-- Crisp Editorial Wordmark -->
+  <text x="154" y="75" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="46" font-weight="700" letter-spacing="-1">OLSA</text>
+
+  <!-- Understated Hardware-Grade Tag Pills -->
+  <rect x="292" y="45" width="112" height="26" rx="13" fill="#FF4D2A" fill-opacity="0.14" stroke="#FF4D2A" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="348" y="62" text-anchor="middle" fill="#FF866B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.3">5 PRIMITIVES</text>
+
+  <rect x="414" y="45" width="124" height="26" rx="13" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+  <text x="476" y="62" text-anchor="middle" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" font-weight="500">Windows + Surface</text>
+
+  <rect x="548" y="45" width="104" height="26" rx="13" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+  <text x="600" y="62" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" font-weight="500">Open MCP</text>
+
+  <!-- Subtitle -->
+  <text x="155" y="108" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="15.5" font-weight="500">Open Local Service Agent · 开放式本地生活智能体框架</text>
+</svg>

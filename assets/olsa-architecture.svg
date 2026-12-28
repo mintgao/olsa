@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" fill="none">
+  <defs>
+    <marker id="arrVermilion" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#FF4D2A"/>
+    </marker>
+    <marker id="arrSilver" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#A1A1AA"/>
+    </marker>
+  </defs>
+
+  <!-- Deep Matte Carbon Canvas -->
+  <rect width="1280" height="820" rx="20" fill="#09090B"/>
+  <rect x="1" y="1" width="1278" height="818" rx="19" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- Subtle Swiss Technical Grid Header -->
+  <g transform="translate(44 26) scale(0.32)">
+    <rect x="44" y="20" width="60" height="18" rx="9" fill="#FF4D2A"/>
+    <rect x="90" y="46" width="18" height="60" rx="9" fill="#FAFAFA"/>
+    <rect x="24" y="90" width="60" height="18" rx="9" fill="#FAFAFA"/>
+    <rect x="20" y="22" width="18" height="60" rx="9" fill="#A1A1AA"/>
+  </g>
+  <text x="98" y="47" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4">OLSA Architecture · 三端对齐到同一套生服语义原语</text>
+  <text x="98" y="69" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="12.5">Brain thinks in Primitives · Tools hydrate Primitive Slots · Surface renders Primitive Views (M × N × K → M + N + K)</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 1: CORE BRAIN (@olsa/core)                           -->
+  <!-- ========================================================= -->
+  <rect x="40" y="92" width="1200" height="134" rx="16" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="58" y="108" width="6" height="16" rx="3" fill="#FAFAFA"/>
+  <text x="74" y="121" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'SF Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.5">01 · CORE BRAIN (@olsa/core)</text>
+  <text x="312" y="121" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5">只懂生服决策方法论，零厂商硬编码，按原语组织思考与多轮收敛</text>
+
+  <!-- 4 Brain Modules -->
+  <rect x="58" y="140" width="278" height="70" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="74" y="164" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600">生服四大支柱宪章</text>
+  <text x="74" y="184" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">P1 供给诚信 · P2 决策增量</text>
+  <text x="74" y="200" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">P3 效率闭环 · P4 多轮收敛</text>
+
+  <rect x="352" y="140" width="278" height="70" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="368" y="164" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600">动态 Prompt 编译器</text>
+  <text x="368" y="184" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">实时编译端/云能力边界与位置精度</text>
+  <text x="368" y="200" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">自动注入外部插件 SKILL.md 约定</text>
+
+  <rect x="646" y="140" width="278" height="70" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="662" y="164" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600">标准原语出口 Harness</text>
+  <text x="662" y="184" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">present_places · present_offers</text>
+  <text x="662" y="200" fill="#71717A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">plan_itinerary · update_session_state</text>
+
+  <rect x="940" y="140" width="282" height="70" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="956" y="164" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600">混合语义能力自省 Critic</text>
+  <text x="956" y="184" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">会后对照原语槽位缺口精准复盘</text>
+  <text x="956" y="200" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">绑定内置插槽 &amp; 沉淀进化清单</text>
+
+  <!-- Connectors Band 1 <-> Band 2 -->
+  <line x1="320" y1="229" x2="320" y2="271" stroke="#FF4D2A" stroke-width="1.8" marker-start="url(#arrVermilion)" marker-end="url(#arrVermilion)"/>
+  <line x1="640" y1="229" x2="640" y2="271" stroke="#FF4D2A" stroke-width="1.8" marker-start="url(#arrVermilion)" marker-end="url(#arrVermilion)"/>
+  <line x1="960" y1="229" x2="960" y2="271" stroke="#FF4D2A" stroke-width="1.8" marker-start="url(#arrVermilion)" marker-end="url(#arrVermilion)"/>
+  <rect x="476" y="238" width="328" height="22" rx="11" fill="#09090B" stroke="#FF4D2A" stroke-opacity="0.55"/>
+  <text x="640" y="253" text-anchor="middle" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" font-weight="600">大脑填「软决策语义」，工具灌「硬事实槽位」</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 2: CANONICAL DOMAIN IR (5 PRIMITIVES — VERMILION KEY)-->
+  <!-- ========================================================= -->
+  <rect x="40" y="274" width="1200" height="176" rx="16" fill="#131317" stroke="#FF4D2A" stroke-opacity="0.7" stroke-width="1.8"/>
+  <rect x="58" y="290" width="6" height="16" rx="3" fill="#FF4D2A"/>
+  <text x="74" y="303" fill="#FF6B4A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.5">02 · CANONICAL DOMAIN IR · 5 大生服标准原语</text>
+  <text x="412" y="303" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5">核心抽象中间层：骨架硬 · 血肉软 · 三端共同语言</text>
+
+  <!-- Primitive 1: Place -->
+  <rect x="58" y="324" width="222" height="110" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="72" y="338" width="24" height="4" rx="2" fill="#FF4D2A"/>
+  <text x="72" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="14" font-weight="700">1. Place · 实体地点</text>
+  <text x="72" y="380" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">硬槽：坐标/实景图/评分/营业</text>
+  <text x="72" y="397" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">软槽：卖点/槽点/标签/直问话术</text>
+  <rect x="72" y="408" width="194" height="18" rx="5" fill="#18181B"/>
+  <text x="169" y="420" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">present_places → POIDeck</text>
+
+  <!-- Primitive 2: Offer -->
+  <rect x="294" y="324" width="222" height="110" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="308" y="338" width="24" height="4" rx="2" fill="#FF4D2A"/>
+  <text x="308" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="14" font-weight="700">2. Offer · 交易报价</text>
+  <text x="308" y="380" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">硬槽：含税价/退改/行李/直链</text>
+  <text x="308" y="397" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">软槽：划算拍板/权益/红眼预警</text>
+  <rect x="308" y="408" width="194" height="18" rx="5" fill="#18181B"/>
+  <text x="405" y="420" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">present_offers → OfferDeck</text>
+
+  <!-- Primitive 3: Route -->
+  <rect x="530" y="324" width="222" height="110" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="544" y="338" width="24" height="4" rx="2" fill="#FAFAFA"/>
+  <text x="544" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="14" font-weight="700">3. Route · 时空路径</text>
+  <text x="544" y="380" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">硬槽：有序点位/轨迹/耗时/天气</text>
+  <text x="544" y="397" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">软槽：防折返逻辑/节奏/雨天备选</text>
+  <rect x="544" y="408" width="194" height="18" rx="5" fill="#18181B"/>
+  <text x="641" y="420" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">plan_itinerary → RouteCard</text>
+
+  <!-- Primitive 4: State -->
+  <rect x="766" y="324" width="222" height="110" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="780" y="338" width="24" height="4" rx="2" fill="#FAFAFA"/>
+  <text x="780" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="14" font-weight="700">4. State · 决策上下文</text>
+  <text x="780" y="380" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">硬槽：位置锚点 / 约束 / 淘汰池</text>
+  <text x="780" y="397" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">软槽：品味档案 / 社媒 / 已核事实</text>
+  <rect x="780" y="408" width="194" height="18" rx="5" fill="#18181B"/>
+  <text x="877" y="420" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">SessionState + Anchor</text>
+
+  <!-- Primitive 5: Gap -->
+  <rect x="1002" y="324" width="220" height="110" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="1016" y="338" width="24" height="4" rx="2" fill="#A1A1AA"/>
+  <text x="1016" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="14" font-weight="700">5. Gap · 能力自省</text>
+  <text x="1016" y="380" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">硬槽：缺失槽位/支柱/绑定插件</text>
+  <text x="1016" y="397" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">软槽：本轮复盘 / 收益 / Wishlist</text>
+  <rect x="1016" y="408" width="192" height="18" rx="5" fill="#18181B"/>
+  <text x="1112" y="420" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">CapabilityRadar → Card</text>
+
+  <!-- Connectors Band 2 <-> Band 3 -->
+  <line x1="332" y1="504" x2="332" y2="454" stroke="#A1A1AA" stroke-width="1.8" marker-end="url(#arrSilver)"/>
+  <rect x="164" y="468" width="336" height="22" rx="11" fill="#09090B" stroke="#27272A"/>
+  <text x="332" y="483" text-anchor="middle" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" font-weight="500">按原语槽位补齐信号 · 地区/登录态自动路由</text>
+
+  <line x1="948" y1="454" x2="948" y2="504" stroke="#A1A1AA" stroke-width="1.8" marker-end="url(#arrSilver)"/>
+  <rect x="780" y="468" width="336" height="22" rx="11" fill="#09090B" stroke="#27272A"/>
+  <text x="948" y="483" text-anchor="middle" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" font-weight="500">按原语类型渲染样式 · 零重跑即时热切换</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 3 LEFT: CAPABILITY ECOSYSTEM                         -->
+  <!-- ========================================================= -->
+  <rect x="40" y="508" width="584" height="278" rx="16" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="58" y="524" width="6" height="16" rx="3" fill="#A1A1AA"/>
+  <text x="74" y="537" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'SF Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.4">03 · CAPABILITIES（服务端 + 端侧 + MCP）</text>
+
+  <!-- Server Runtime Box -->
+  <rect x="58" y="556" width="268" height="144" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="72" y="579" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">服务端能力 · runtime: server</text>
+  <text x="72" y="601" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 发现与口碑：OpenRouter / Tavily / Reddit</text>
+  <text x="72" y="621" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 硬事实富化：高德 POI / Google / OSM</text>
+  <text x="72" y="641" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 交易与比价：本机酒店比价 / SerpApi</text>
+  <text x="72" y="661" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 时空与实况：OSRM 路径 / Open-Meteo</text>
+  <text x="72" y="685" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">按地区(CN/JP/US)与登录态自动路由</text>
+
+  <!-- Client Runtime Box -->
+  <rect x="338" y="556" width="268" height="144" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="352" y="579" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">端侧宿主能力 · runtime: client</text>
+  <text x="352" y="601" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 实时 GPS 定位（精确米级 · 隐私可控）</text>
+  <text x="352" y="621" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 手动商圈锚点（免授权兜底）</text>
+  <text x="352" y="641" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 个人品味档案 &amp; 社媒收藏导入</text>
+  <text x="352" y="661" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">• 未来：日历行程锚点 / 本机登录态</text>
+  <text x="352" y="685" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">统一插件开关，缺口可被能力雷达识别</text>
+
+  <!-- Layer-1 Open MCP Bus Box -->
+  <rect x="58" y="712" width="548" height="58" rx="12" fill="#18181B" stroke="#FF4D2A" stroke-opacity="0.5"/>
+  <circle cx="76" cy="732" r="4" fill="#FF4D2A"/>
+  <text x="88" y="736" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">Layer 1 · 零适配开放扩展总线（Streamable HTTP MCP &amp; Agent Plugins v1）</text>
+  <text x="74" y="756" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">贴入 GitHub 仓库或 MCP URL（Kiwi 机票 / Trip.com / 高德官方 MCP），自动载入 SKILL.md 与工具</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 3 RIGHT: SURFACE UI PLUGINS                          -->
+  <!-- ========================================================= -->
+  <rect x="656" y="508" width="584" height="278" rx="16" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="674" y="524" width="6" height="16" rx="3" fill="#FAFAFA"/>
+  <text x="690" y="537" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'SF Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.4">04 · SURFACE UI PLUGINS（按原语热插拔）</text>
+
+  <!-- Surface Slot Rows -->
+  <rect x="674" y="556" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="690" cy="574" r="3.5" fill="#FF4D2A"/>
+  <text x="702" y="578" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.card.place</text>
+  <text x="836" y="578" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">B 版整行横滑画廊 · A 版左图右文 · 极简轻条</text>
+
+  <rect x="674" y="600" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="690" cy="618" r="3.5" fill="#FF4D2A"/>
+  <text x="702" y="622" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.card.offer</text>
+  <text x="836" y="622" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">交互式报价/机票比价卡（排序筛选）+ 酒店四层卡</text>
+
+  <rect x="674" y="644" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="690" cy="662" r="3.5" fill="#FAFAFA"/>
+  <text x="702" y="666" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.card.route</text>
+  <text x="836" y="666" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">防折返矢量行程卡（逐段耗时 + 天气 + 雨天备选）</text>
+
+  <rect x="674" y="688" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="690" cy="706" r="3.5" fill="#FAFAFA"/>
+  <text x="702" y="710" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.chrome.state</text>
+  <text x="836" y="710" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">端侧位置锚点条（GPS/手动）+ 多轮账本条（P4）</text>
+
+  <rect x="674" y="732" width="548" height="38" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="690" cy="751" r="3.5" fill="#A1A1AA"/>
+  <text x="702" y="755" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.chrome.meta</text>
+  <text x="836" y="755" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">过程折叠条（单行极简 / 展开）+ 能力自省升级卡</text>
+
+  <!-- Footer -->
+  <text x="640" y="806" text-anchor="middle" fill="#52525B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">OLSA · OPEN LOCAL SERVICE AGENT · MODULAR BY DESIGN · MIT LICENSE</text>
+</svg>

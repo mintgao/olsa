@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --olsa-bg: #09090b;
+  --olsa-surface: #111114;
+  --olsa-elevated: #18181b;
+  --olsa-border: #27272a;
+  --olsa-accent: #ff4d2a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  height: 100%;
+  background: #09090b;
+  color: #fafafa;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  background: rgba(12, 13, 16, 0.72) !important;
+  color: #a1a1aa !important;
+  border-radius: 6px !important;
+  padding: 1px 5px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #d4d4d8 !important;
+}
+.maplibregl-ctrl-bottom-right {
+  margin: 0 4px 4px 0 !important;
+}
+.maplibregl-canvas {
+  outline: none;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes marker-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.marker-pop {
+  animation: marker-pop 0.18s ease-out;
+}

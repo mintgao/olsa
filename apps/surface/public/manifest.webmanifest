@@ -1,0 +1,16 @@
+{
+  "name": "OLSA — Open Local Service Agent",
+  "short_name": "OLSA",
+  "description": "Open, pluggable, capability-aware Local Service Agent",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#0c0d10",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

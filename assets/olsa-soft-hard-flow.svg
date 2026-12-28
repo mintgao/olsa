@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" fill="none">
+  <defs>
+    <marker id="arrV" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#FF4D2A"/>
+    </marker>
+    <marker id="arrW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#A1A1AA"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="500" rx="20" fill="#09090B"/>
+  <rect x="1" y="1" width="1278" height="498" rx="19" stroke="#27272A" stroke-width="1.5"/>
+
+  <text x="40" y="44" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">软硬分层与零适配出卡机制 · Soft-by-LLM + Hard-by-Hydration</text>
+  <text x="40" y="66" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif" font-size="12.5">Unadapted external MCPs render native interactive OLSA cards out of the box — graduate to Layer-2 Adapters only when needed</text>
+
+  <!-- FLOW A: Place Primitive -->
+  <rect x="36" y="90" width="1208" height="178" rx="16" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="54" y="106" width="6" height="14" rx="3" fill="#FF4D2A"/>
+  <text x="68" y="118" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'PingFang SC', sans-serif" font-size="12" font-weight="700">FLOW A · PLACE 实体地点（软语义提炼 + 硬事实自动富化）</text>
+
+  <!-- Box A1 -->
+  <rect x="54" y="138" width="238" height="114" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="68" y="162" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">01 · 非标口碑 / 发现源</text>
+  <text x="68" y="184" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">全网口碑 / Reddit / 零适配 MCP</text>
+  <text x="68" y="204" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">返回杂乱正文：推荐某自然酒小馆、</text>
+  <text x="68" y="220" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">周末吵闹、缺实景图与精确坐标</text>
+
+  <line x1="296" y1="195" x2="334" y2="195" stroke="#A1A1AA" stroke-width="1.8" marker-end="url(#arrW)"/>
+
+  <!-- Box A2 -->
+  <rect x="342" y="138" width="248" height="114" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="356" y="162" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">02 · 大脑拆软字段 → 原语出口</text>
+  <text x="356" y="184" fill="#FF6B4A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">present_places()</text>
+  <text x="356" y="204" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 紧扣问句的一句话卖点 &amp; 诚实槽点</text>
+  <text x="356" y="220" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 信任标签 + 电话/到店直问话术</text>
+
+  <line x1="594" y1="195" x2="632" y2="195" stroke="#FF4D2A" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+  <!-- Box A3 -->
+  <rect x="640" y="138" width="276" height="114" rx="12" fill="#18181B" stroke="#FF4D2A" stroke-opacity="0.55"/>
+  <text x="654" y="162" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700">03 · Geo 插件自动富化硬事实</text>
+  <text x="654" y="184" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">按地区自动调 高德 / Google lookupPlace</text>
+  <text x="654" y="204" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 确定性回填：实景多图 + WGS-84 坐标</text>
+  <text x="654" y="220" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 实时评分 ★4.6 + 人均 + 营业时间 + 电话</text>
+
+  <line x1="920" y1="195" x2="958" y2="195" stroke="#FF4D2A" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+  <!-- Box A4 -->
+  <rect x="966" y="138" width="260" height="114" rx="12" fill="#09090B" stroke="#3F3F46"/>
+  <text x="980" y="162" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">04 · Surface Place 卡片插件</text>
+  <text x="980" y="184" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">整行横滑画廊（B 版）/ 左图右文（A 版）</text>
+  <text x="980" y="204" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 矢量地图评分胶囊联动 + 大图灯箱</text>
+  <text x="980" y="220" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 无图自动通栏收起 · 零重跑热切换</text>
+
+  <!-- FLOW B: Offer Primitive -->
+  <rect x="36" y="288" width="1208" height="186" rx="16" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="54" y="304" width="6" height="14" rx="3" fill="#FAFAFA"/>
+  <text x="68" y="316" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'PingFang SC', sans-serif" font-size="12" font-weight="700">FLOW B · OFFER 交易报价（Layer 1 零适配直出 → 按需升格 Layer 2）</text>
+
+  <!-- Box B1 -->
+  <rect x="54" y="336" width="264" height="118" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="68" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">01 · Layer 1 零适配外部 MCP</text>
+  <text x="68" y="382" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">Kiwi 机票 / Trip.com / 火车 / 租车</text>
+  <text x="68" y="402" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 贴 GitHub 或 MCP URL 10 秒接入</text>
+  <text x="68" y="419" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• SKILL.md 自动教会大脑参数规则</text>
+  <text x="68" y="436" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 命名空间 ext__* 安全隔离调用</text>
+
+  <line x1="322" y1="395" x2="360" y2="395" stroke="#FF4D2A" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+  <!-- Box B2 -->
+  <rect x="368" y="336" width="276" height="118" rx="12" fill="#18181B" stroke="#FF4D2A" stroke-opacity="0.55"/>
+  <text x="382" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700">02 · 收口到标准 Offer 原语</text>
+  <text x="382" y="382" fill="#FF6B4A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">present_offers(kind="flight" | ...)</text>
+  <text x="382" y="402" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 结构化价格、起降/履约条件、行李/退改</text>
+  <text x="382" y="419" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 强制标注价格口径（游客价/参考价/会员价）</text>
+  <text x="382" y="436" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 原样保留官方直达预订链接</text>
+
+  <line x1="648" y1="395" x2="686" y2="395" stroke="#FF4D2A" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+  <!-- Box B3 -->
+  <rect x="694" y="336" width="256" height="118" rx="12" fill="#09090B" stroke="#3F3F46"/>
+  <text x="708" y="360" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">03 · Surface Offer 卡片插件</text>
+  <text x="708" y="382" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">即刻渲染交互式报价 / 航班卡</text>
+  <text x="708" y="402" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 支持价格排序 &amp; 直飞过滤</text>
+  <text x="708" y="419" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 首选推荐 + 红眼/退改预警</text>
+  <text x="708" y="436" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 零重跑热切换对比卡 / 极简轻条</text>
+
+  <line x1="954" y1="395" x2="988" y2="395" stroke="#71717A" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrW)"/>
+
+  <!-- Box B4 -->
+  <rect x="996" y="336" width="230" height="118" rx="12" fill="#09090B" stroke="#3F3F46" stroke-dasharray="5 3"/>
+  <text x="1010" y="360" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">可选升格 · Layer 2 适配器</text>
+  <text x="1010" y="382" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">高频核心渠道按需补 ~100 行</text>
+  <text x="1010" y="402" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 确定性解析防长链/税费失真</text>
+  <text x="1010" y="419" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 多渠道去重比价 &amp; 地区路由</text>
+  <text x="1010" y="436" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">• 自动认领隐藏裸工具防撞车</text>
+</svg>
