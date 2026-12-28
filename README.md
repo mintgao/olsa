@@ -48,10 +48,14 @@
   <img src="assets/olsa-architecture.svg" alt="OLSA Architecture — Brain, 5 Canonical Primitives, Capability Ecosystem & Surface UI Plugins" width="100%" />
 </div>
 
-OLSA 采用 **「Windows + Surface」双层战略**：
-- **`@olsa/core`（Windows 内核）**：零厂商硬编码。只包含生服四大支柱宪章、5 大标准原语契约、多轮状态账本、地区/权限路由器、Layer-1 通用 MCP 总线与混合语义能力自省。
+OLSA 把 **「一切皆可插拔」** 践行到了极致——**连客户端界面本身，也只是一个插在内核网关上的「外壳（Host Shell）」**：
+- **`@olsa/core`（Windows 内核）**：零厂商硬编码。只包含生服四大支柱宪章、5 大标准原语契约、多轮状态账本、地区/权限路由器、Layer-1 通用 MCP 总线、Host Shell 报到协议与混合语义能力自省。
+- **`@olsa/gateway`（无头内核网关守护进程）**：独立运行于 `http://127.0.0.1:3098`（或嵌入同源运行），统一托管 `.data/` 本地存储、内置插件与外部 MCP，对外暴露标准 `POST /v1/handshake` 与 NDJSON `POST /v1/chat` 原语流协议。
 - **`@olsa/plugins-builtin` & 外部开放生态（能力插槽）**：地图、口碑、比价、路径、个人偏好、端侧 GPS 传感，以及任意社区 Streamable HTTP MCP / Agent Plugins v1，全部平权插拔。
-- **`apps/surface`（Surface 旗舰参考客户端）**：展示这套抽象的完整体验——整行横滑实景 POI 画廊、交互式机票/交易报价卡、四层酒店比价卡、防折返矢量行程卡、可折叠轨迹条与一键热切插件中心。
+- **可插拔外壳家族（Host Shells）**：
+  - `apps/surface`（官方 **Web 外壳 `shell.web.surface`**）：零核心业务逻辑，启动时通过 `/v1/handshake` 上报本壳支持的原语与端侧能力，支持随时在 UI 中热切换连接的远端/本地 Gateway，并内置 8 个按原语热插拔的原子界面插件；
+  - `examples/cli-shell.ts`（80 行极简 **CLI 外壳 `shell.cli.minimal`**）：零 Prompt、零厂商代码，接入同一网关即刻对话；
+  - 未来可按同一份 [Host Shell 协议](docs/SHELL_PROTOCOL.md) 接入 **iOS SwiftUI 外壳**、**飞书/IM 机器人外壳**、**车载语音外壳**。
 
 ---
 
@@ -143,25 +147,34 @@ bun install
 bun run test
 bun run typecheck
 
-# 2. 启动 Surface 旗舰客户端（默认 http://127.0.0.1:3099）
+# 2A. 方式一：单进程启动（内置同源网关 + Web 外壳，http://127.0.0.1:3099）
 bun run dev
 # 或生产构建启动：
 bun run build && bun run start
+
+# 2B. 方式二：多外壳分离运行（独立无头网关 + Web 外壳 + 命令行外壳）
+bun run gateway                              # 启动 @olsa/gateway (http://127.0.0.1:3098)
+bun run shell:cli "上海静安寺找 2 家自然酒小馆"  # 用 80 行 CLI 外壳连上同一内核！
+OLSA_GATEWAY_URL=http://127.0.0.1:3098 bun run dev
 ```
 
 ### 仓库结构
 
 ```text
-project-beijing/
-├── assets/                   # OLSA 品牌 Logo 与架构矢量图（SVG）
+olsa/
+├── assets/                   # OLSA 品牌 Logo（方案 B）与架构矢量图（SVG）
 ├── packages/
-│   ├── core/                 # @olsa/core — 5 大原语 Schema、四支柱宪章、Prompt 编译器、
+│   ├── core/                 # @olsa/core — 5 大原语、四支柱宪章、Host Shell 协议、
 │   │                         #              Layer-1 MCP 总线、Harness、混合语义能力自省
+│   ├── gateway/              # @olsa/gateway — 独立无头核心网关（/v1/handshake & /v1/chat）
 │   └── plugins-builtin/      # @olsa/plugins-builtin — 15 个服务端 + 端侧标准参考插件
 ├── apps/
-│   └── surface/              # Flagship Next.js 16 + MapLibre GL 移动端/桌面端客户端
+│   └── surface/              # 官方 Web Host Shell（Next.js 16 + MapLibre GL，零核心逻辑）
+├── examples/
+│   └── cli-shell.ts          # 80 行极简 CLI Host Shell 范例
 └── docs/
-    ├── ARCHITECTURE.md       # 深入设计文档（含 Mermaid 交互时序图）
+    ├── ARCHITECTURE.md       # 深入架构设计（含 Mermaid 交互时序图）
+    ├── SHELL_PROTOCOL.md     # Host Shell 外壳报到协议（Web / iOS / CLI / IM 通用）
     └── PLUGIN_SPEC.md        # 服务端 / 端侧 / MCP / Surface UI 四类插件开发指南
 ```
 

@@ -5,6 +5,7 @@ import {
 } from "../registry/plugin-registry";
 import type { CapabilitySlot, LocationAnchor, SessionState } from "../schema/domain";
 import type { ExternalExtensionConfig } from "../schema/external";
+import type { HostShellManifest } from "../schema/shell";
 import { formatSessionStateForPrompt } from "../state/session-state";
 
 const SLOT_TITLES: Record<CapabilitySlot, string> = {
@@ -91,11 +92,52 @@ ${activeList.join("\n")}
 ${skillBlocks.length > 0 ? `\n${skillBlocks.join("\n\n")}` : ""}`;
 }
 
+function renderHostShellSection(hostShell?: HostShellManifest | null): string {
+  if (!hostShell) return "";
+  const supportsPlace = hostShell.supportedPrimitives.includes("place");
+  const supportsOffer = hostShell.supportedPrimitives.includes("offer");
+  const supportsRoute = hostShell.supportedPrimitives.includes("route");
+  const supportsInteractive = hostShell.renderHints?.supportsInteractiveCards !== false;
+
+  const lines: string[] = [
+    `- 外壳标识：\`${hostShell.id}\`（${hostShell.name} v${hostShell.version}，平台：${hostShell.platform}）`,
+    `- 支持原生渲染的原语：${
+      hostShell.supportedPrimitives.length > 0
+        ? hostShell.supportedPrimitives.join(" / ")
+        : "无交互卡片（纯文本/语音外壳）"
+    }`,
+    `- 本壳声明提供的端侧传感能力：${
+      hostShell.clientCapabilities.length > 0
+        ? hostShell.clientCapabilities.join("、")
+        : "无端侧传感（纯文字终端/机器人壳）"
+    }`,
+  ];
+
+  if (!supportsInteractive || hostShell.supportedPrimitives.length === 0) {
+    lines.push(
+      "- **适配规则（纯文本/极简外壳）**：当前外壳无法渲染交互卡片，请直接在正文中输出完整、清晰、高密度的决策结论、评分/人均/营业时间与原样预订/导航链接，无需依赖前端卡片承载关键信息。"
+    );
+  } else {
+    const disabled: string[] = [];
+    if (!supportsPlace) disabled.push("Place 地点卡");
+    if (!supportsOffer) disabled.push("Offer 报价卡");
+    if (!supportsRoute) disabled.push("Route 行程卡");
+    if (disabled.length > 0) {
+      lines.push(
+        `- **动态外壳适配**：用户当前在外壳里关闭了 ${disabled.join("、")}，涉及该类结果时请直接在正文中给出完整关键信息（评分、地址、价格或链接），不要假设卡片可见。`
+      );
+    }
+  }
+
+  return `\n\n## 当前接入的交互外壳（Host Shell · 握手实时能力）\n${lines.join("\n")}`;
+}
+
 export function compileSystemPrompt(params: {
   registry: PluginRegistry;
   sessionState: SessionState;
   anchor?: LocationAnchor | null;
   externalExtensions?: ExternalExtensionConfig[];
+  hostShell?: HostShellManifest | null;
   now?: Date;
 }): string {
   const now = params.now || new Date();
@@ -140,6 +182,7 @@ export function compileSystemPrompt(params: {
 
   const capabilitiesSection = renderActiveCapabilitiesSummary(params.registry);
   const externalSection = renderExternalExtensionsSection(params.externalExtensions);
+  const hostShellSection = renderHostShellSection(params.hostShell);
   const sessionSection = formatSessionStateForPrompt(params.sessionState);
   const constitutionSection = renderConstitutionPrompt();
 
@@ -150,7 +193,7 @@ export function compileSystemPrompt(params: {
 - ${anchorBlock}
 
 ## 当前已挂载的能力插槽（实时状态，严禁越界编造未挂载能力）
-${capabilitiesSection}${externalSection}
+${capabilitiesSection}${externalSection}${hostShellSection}
 
 ## 个人上下文与品味画像
 ${personalContextSection}

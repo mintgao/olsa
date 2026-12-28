@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@olsa/core": "workspace:*",
+    "@olsa/gateway": "workspace:*",
     "@olsa/plugins-builtin": "workspace:*",
     "lucide-react": "^1.96.0",
     "maplibre-gl": "^6.23.1",

@@ -1,9 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-
-const DATA_DIR = path.join(process.cwd(), ".data");
-const ACCESS_FILE = path.join(DATA_DIR, "access.json");
+import { resolveOlsaDataDir } from "./storage";
 
 export const AUTH_COOKIE_NAME = "olsa_token";
 
@@ -12,17 +10,19 @@ interface AccessRecord {
   createdAt: string;
 }
 
-function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+function accessFilePath(): string {
+  const dir = resolveOlsaDataDir();
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   }
+  return path.join(dir, "access.json");
 }
 
 export function getOrCreateAccessToken(): string {
-  ensureDataDir();
-  if (fs.existsSync(ACCESS_FILE)) {
+  const file = accessFilePath();
+  if (fs.existsSync(file)) {
     try {
-      const parsed = JSON.parse(fs.readFileSync(ACCESS_FILE, "utf-8")) as AccessRecord;
+      const parsed = JSON.parse(fs.readFileSync(file, "utf-8")) as AccessRecord;
       if (parsed && typeof parsed.token === "string" && parsed.token.length >= 16) {
         return parsed.token;
       }
@@ -32,7 +32,7 @@ export function getOrCreateAccessToken(): string {
   }
   const token = crypto.randomBytes(18).toString("base64url");
   const record: AccessRecord = { token, createdAt: new Date().toISOString() };
-  fs.writeFileSync(ACCESS_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  fs.writeFileSync(file, JSON.stringify(record, null, 2), { mode: 0o600 });
   return token;
 }
 
@@ -81,6 +81,10 @@ export function isLocalDirectRequest(req: Request): boolean {
 export function extractTokenFromRequest(req: Request): string | null {
   const headerToken = req.headers.get("x-olsa-token");
   if (headerToken) return headerToken;
+  const authHeader = req.headers.get("authorization");
+  if (authHeader && /^Bearer\s+/i.test(authHeader)) {
+    return authHeader.replace(/^Bearer\s+/i, "").trim();
+  }
   const cookieToken = parseCookie(req.headers.get("cookie"), AUTH_COOKIE_NAME);
   if (cookieToken) return cookieToken;
   try {
@@ -103,7 +107,7 @@ export function verifyRequestAuth(req: Request): { ok: boolean; isLocal: boolean
 
 export function unauthorizedResponse(): Response {
   return Response.json(
-    { error: "未授权访问，请通过本机或专属扫码链接进入 OLSA。" },
+    { error: "未授权访问，请通过本机或携带 OLSA 访问令牌连接网关。" },
     { status: 401 }
   );
 }

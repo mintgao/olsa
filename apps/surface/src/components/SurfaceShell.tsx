@@ -20,10 +20,12 @@ import type {
   CapabilityWishlistEntry,
   ChatMessage,
   ExternalExtensionStatusView,
+  GatewayHandshakeResponse,
   LocationAnchor,
   MaskedLLMConfig,
   OlsaCard,
   PluginStatusView,
+  RegisteredShellRecord,
   SessionState,
   StreamEvent,
   SurfaceSlotPreference,
@@ -33,6 +35,8 @@ import type {
   SessionLedgerPluginProps,
 } from "@/plugins/core-surface-plugins";
 import { resolveSurfacePlugin } from "@/plugins/registry";
+import { gatewayFetch, performShellHandshake } from "@/shell/gateway-client";
+import { buildWebHostShellManifest } from "@/shell/manifest";
 import MessageStream from "./MessageStream";
 import CapabilitiesHubDrawer from "./drawers/CapabilitiesHubDrawer";
 import MemoryDrawer from "./drawers/MemoryDrawer";
@@ -132,6 +136,8 @@ export default function SurfaceShell() {
     ExternalExtensionStatusView[]
   >([]);
   const [surfacePrefs, setSurfacePrefs] = useState<Record<string, SurfaceSlotPreference>>({});
+  const [connectedShells, setConnectedShells] = useState<RegisteredShellRecord[]>([]);
+  const [handshakeInfo, setHandshakeInfo] = useState<GatewayHandshakeResponse | null>(null);
   const [wishlist, setWishlist] = useState<CapabilityWishlistEntry[]>([]);
   const [dismissedGapIds, setDismissedGapIds] = useState<string[]>([]);
   const [reflectingMessageId, setReflectingMessageId] = useState<string | null>(null);
@@ -154,11 +160,16 @@ export default function SurfaceShell() {
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
+  const webShellManifest = useMemo(
+    () => buildWebHostShellManifest(surfacePrefs),
+    [surfacePrefs]
+  );
+
   const refreshSystemState = useCallback(async () => {
     try {
       const [hRes, pRes] = await Promise.all([
-        fetch("/api/health"),
-        fetch("/api/plugins"),
+        gatewayFetch("health"),
+        gatewayFetch("plugins"),
       ]);
       if (hRes.ok) {
         const h = (await hRes.json()) as {
@@ -168,6 +179,7 @@ export default function SurfaceShell() {
         setLlmConfigured(Boolean(h.llmConfigured));
         setLlmModel(h.llmModel || "");
       }
+      let loadedSurface: Record<string, SurfaceSlotPreference> | undefined;
       if (pRes.ok) {
         const p = (await pRes.json()) as {
           plugins?: PluginStatusView[];
@@ -175,12 +187,27 @@ export default function SurfaceShell() {
           surface?: Record<string, SurfaceSlotPreference>;
           dismissedGapIds?: string[];
           wishlist?: CapabilityWishlistEntry[];
+          connectedShells?: RegisteredShellRecord[];
         };
         if (p.plugins) setPlugins(p.plugins);
         if (p.externalExtensions) setExternalExtensions(p.externalExtensions);
-        if (p.surface) setSurfacePrefs(p.surface);
+        if (p.surface) {
+          loadedSurface = p.surface;
+          setSurfacePrefs(p.surface);
+        }
         if (p.dismissedGapIds) setDismissedGapIds(p.dismissedGapIds);
         if (p.wishlist) setWishlist(p.wishlist);
+        if (p.connectedShells) setConnectedShells(p.connectedShells);
+      }
+      // Perform Host Shell protocol handshake with OLSA Gateway
+      try {
+        const hs = await performShellHandshake(
+          buildWebHostShellManifest(loadedSurface)
+        );
+        setHandshakeInfo(hs);
+        setConnectedShells(hs.connectedShells || []);
+      } catch {
+        // non-fatal if gateway is unreachable
       }
     } catch {
       // ignore
@@ -193,7 +220,7 @@ export default function SurfaceShell() {
 
     const init = async () => {
       if (token) {
-        await fetch("/api/auth", {
+        await gatewayFetch("auth", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token }),
@@ -336,13 +363,14 @@ export default function SurfaceShell() {
     setMessages((prev) => [...prev, userMsg, assistantMsg]);
 
     try {
-      const res = await fetch("/api/chat", {
+      const res = await gatewayFetch("chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: nextHistory,
           anchor,
           sessionState,
+          hostShell: webShellManifest,
         }),
       });
 
@@ -425,7 +453,7 @@ export default function SurfaceShell() {
       async (pos) => {
         try {
           const { latitude, longitude } = pos.coords;
-          const res = await fetch("/api/geocode", {
+          const res = await gatewayFetch("geocode", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ lat: latitude, lng: longitude }),
@@ -461,7 +489,7 @@ export default function SurfaceShell() {
     setLocating(true);
     setLocationNote(null);
     try {
-      const res = await fetch("/api/geocode", {
+      const res = await gatewayFetch("geocode", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: q }),
@@ -500,7 +528,7 @@ export default function SurfaceShell() {
     checkOut: string;
     adults: number;
   }) => {
-    const res = await fetch("/api/hotel-recompare", {
+    const res = await gatewayFetch("hotel-recompare", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(params),
@@ -521,7 +549,7 @@ export default function SurfaceShell() {
   };
 
   const handleDismissGap = async (gapId: string) => {
-    const res = await fetch("/api/plugins", {
+    const res = await gatewayFetch("plugins", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "dismiss_gap", gapId }),
@@ -601,8 +629,8 @@ export default function SurfaceShell() {
                 <span className="text-[15px] font-bold tracking-tight text-zinc-50">
                   OLSA
                 </span>
-                <span className="shrink-0 whitespace-nowrap rounded border border-white/10 bg-white/[0.06] px-1.5 py-0.5 text-[9.5px] font-medium text-zinc-300">
-                  v0.2
+                <span className="shrink-0 whitespace-nowrap rounded border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-zinc-300">
+                  v0.3 · Web Shell
                 </span>
               </div>
               <p className="truncate text-[10.5px] text-zinc-500">
@@ -910,12 +938,18 @@ export default function SurfaceShell() {
         plugins={plugins}
         externalExtensions={externalExtensions}
         surfacePrefs={surfacePrefs}
+        hostShellManifest={webShellManifest}
+        gatewayVersion={handshakeInfo?.gatewayVersion}
+        connectedShells={connectedShells}
         wishlist={wishlist}
         dismissedGapCount={dismissedGapIds.length}
         onClose={() => {
           setHubOpen(false);
           setHubFocusPluginId(null);
           setHubFocusWishlist(false);
+        }}
+        onGatewayChanged={() => {
+          refreshSystemState();
         }}
         onPluginsUpdated={(
           nextPlugins,
@@ -927,7 +961,16 @@ export default function SurfaceShell() {
           setPlugins(nextPlugins);
           if (nextDismissed) setDismissedGapIds(nextDismissed);
           if (nextWishlist) setWishlist(nextWishlist);
-          if (nextSurface) setSurfacePrefs(nextSurface);
+          if (nextSurface) {
+            setSurfacePrefs(nextSurface);
+            // Re-handshake with Gateway whenever Shell primitive support changes
+            performShellHandshake(buildWebHostShellManifest(nextSurface))
+              .then((hs) => {
+                setHandshakeInfo(hs);
+                setConnectedShells(hs.connectedShells || []);
+              })
+              .catch(() => {});
+          }
           if (nextExternal) setExternalExtensions(nextExternal);
         }}
       />

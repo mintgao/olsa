@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Loader2, RefreshCw, Search } from "lucide-react";
 import type { LLMProvider } from "@olsa/core";
-import type { LiveModelOption } from "@/lib/model-catalog";
+import type { LiveModelOption } from "@olsa/gateway";
+import { gatewayFetch } from "@/shell/gateway-client";
 
 interface ModelPickerProps {
   provider: LLMProvider;
@@ -41,7 +42,7 @@ export default function ModelPicker({
     setHealedNote(null);
 
     try {
-      const res = await fetch("/api/models", {
+      const res = await gatewayFetch("models", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

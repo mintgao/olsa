@@ -27,7 +27,9 @@ import type {
   CapabilitySlot,
   CapabilityWishlistEntry,
   ExternalExtensionStatusView,
+  HostShellManifest,
   PluginStatusView,
+  RegisteredShellRecord,
   SurfaceSlotPreference,
 } from "@olsa/core";
 import {
@@ -36,6 +38,12 @@ import {
   getPluginsForSurfaceSlot,
 } from "@/plugins/registry";
 import type { SurfaceSlotId } from "@/plugins/types";
+import {
+  gatewayFetch,
+  performShellHandshake,
+  readGatewayConnection,
+  writeGatewayConnection,
+} from "@/shell/gateway-client";
 
 const SLOT_META: Array<{
   slot: CapabilitySlot;
@@ -90,9 +98,13 @@ interface CapabilitiesHubDrawerProps {
   plugins: PluginStatusView[];
   externalExtensions: ExternalExtensionStatusView[];
   surfacePrefs: Record<string, SurfaceSlotPreference>;
+  hostShellManifest: HostShellManifest;
+  gatewayVersion?: string;
+  connectedShells: RegisteredShellRecord[];
   wishlist: CapabilityWishlistEntry[];
   dismissedGapCount: number;
   onClose: () => void;
+  onGatewayChanged?: () => void;
   onPluginsUpdated: (
     nextPlugins: PluginStatusView[],
     nextDismissed?: string[],
@@ -110,9 +122,13 @@ export default function CapabilitiesHubDrawer({
   plugins,
   externalExtensions,
   surfacePrefs,
+  hostShellManifest,
+  gatewayVersion,
+  connectedShells,
   wishlist,
   dismissedGapCount,
   onClose,
+  onGatewayChanged,
   onPluginsUpdated,
 }: CapabilitiesHubDrawerProps) {
   const [hubTab, setHubTab] = useState<"core" | "external" | "surface">(initialTab);
@@ -135,6 +151,52 @@ export default function CapabilitiesHubDrawer({
     text: string;
   } | null>(null);
   const [expandedExtDetailId, setExpandedExtDetailId] = useState<string | null>(null);
+
+  // Gateway endpoint switcher (proves Web Surface is a pluggable Host Shell)
+  const [gwEditorOpen, setGwEditorOpen] = useState(false);
+  const [gwUrlDraft, setGwUrlDraft] = useState("");
+  const [gwTokenDraft, setGwTokenDraft] = useState("");
+  const [gwTesting, setGwTesting] = useState(false);
+  const [gwFeedback, setGwFeedback] = useState<{
+    kind: "ok" | "error";
+    text: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const saved = readGatewayConnection();
+    setGwUrlDraft(saved.baseUrl);
+    setGwTokenDraft(saved.token);
+    setGwFeedback(null);
+  }, [open]);
+
+  const handleSaveGatewayConnection = async (clearToEmbedded = false) => {
+    const nextCfg = clearToEmbedded
+      ? { baseUrl: "", token: "" }
+      : { baseUrl: gwUrlDraft.trim(), token: gwTokenDraft.trim() };
+    setGwTesting(true);
+    setGwFeedback(null);
+    try {
+      const hs = await performShellHandshake(hostShellManifest, nextCfg);
+      writeGatewayConnection(nextCfg);
+      setGwUrlDraft(nextCfg.baseUrl);
+      setGwTokenDraft(nextCfg.token);
+      setGwFeedback({
+        kind: "ok",
+        text: `握手成功：已接入 OLSA Gateway v${hs.gatewayVersion}（${
+          nextCfg.baseUrl || "内置同源网关"
+        }）`,
+      });
+      onGatewayChanged?.();
+    } catch (err) {
+      setGwFeedback({
+        kind: "error",
+        text: err instanceof Error ? err.message : "网关握手失败，请检查地址与端口",
+      });
+    } finally {
+      setGwTesting(false);
+    }
+  };
 
   const effectiveSurface = useMemo(
     () => getEffectiveSurfacePrefs(surfacePrefs),
@@ -203,7 +265,7 @@ export default function CapabilitiesHubDrawer({
   const togglePlugin = async (plugin: PluginStatusView) => {
     setSavingId(plugin.manifest.id);
     try {
-      const res = await fetch("/api/plugins", {
+      const res = await gatewayFetch("plugins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -242,7 +304,7 @@ export default function CapabilitiesHubDrawer({
 
     setSavingId(pluginId);
     try {
-      const res = await fetch("/api/plugins", {
+      const res = await gatewayFetch("plugins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -278,7 +340,7 @@ export default function CapabilitiesHubDrawer({
   const clearSecretField = async (pluginId: string, fieldKey: string) => {
     setSavingId(pluginId);
     try {
-      const res = await fetch("/api/plugins", {
+      const res = await gatewayFetch("plugins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -301,7 +363,7 @@ export default function CapabilitiesHubDrawer({
   };
 
   const handleResetDismissed = async () => {
-    const res = await fetch("/api/plugins", {
+    const res = await gatewayFetch("/v1/plugins", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "reset_dismissed_gaps" }),
@@ -318,7 +380,7 @@ export default function CapabilitiesHubDrawer({
   };
 
   const handleRemoveWishlist = async (gapId: string) => {
-    const res = await fetch("/api/plugins", {
+    const res = await gatewayFetch("/v1/plugins", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "remove_wishlist", gapId }),
@@ -351,7 +413,7 @@ export default function CapabilitiesHubDrawer({
 
     setSavingId(slotId);
     try {
-      const res = await fetch("/api/plugins", {
+      const res = await gatewayFetch("plugins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -403,7 +465,7 @@ export default function CapabilitiesHubDrawer({
         }
       }
 
-      const res = await fetch("/api/plugins", {
+      const res = await gatewayFetch("plugins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -473,7 +535,7 @@ export default function CapabilitiesHubDrawer({
     setSavingId(externalId);
     setExtFeedback(null);
     try {
-      const res = await fetch("/api/plugins", {
+      const res = await gatewayFetch("plugins", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action, externalId, enabled }),
@@ -978,11 +1040,127 @@ export default function CapabilitiesHubDrawer({
             </div>
           ) : hubTab === "surface" ? (
             <>
+              {/* Pluggable Host Shell & Gateway Handshake Panel */}
+              <div className="space-y-2.5 rounded-2xl border border-zinc-800 bg-[#09090B] p-3.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D2A]" />
+                      <span className="font-mono text-[11px] font-semibold text-zinc-100">
+                        {hostShellManifest.id}
+                      </span>
+                      <span className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[9.5px] text-zinc-400">
+                        {hostShellManifest.platform} · v{hostShellManifest.version}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[10.5px] leading-relaxed text-zinc-400">
+                      当前 Web 界面本身就是插在 OLSA Gateway 上的一个可替换外壳（协议 v{hostShellManifest.protocolVersion}
+                      {gatewayVersion ? ` · 网关 v${gatewayVersion}` : ""}）。当前挂载：
+                      <span className="font-mono text-zinc-200">
+                        {" "}
+                        {readGatewayConnection().baseUrl || "内置同源网关"}
+                      </span>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setGwEditorOpen((v) => !v)}
+                    className="shrink-0 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-[10.5px] font-medium text-zinc-200 hover:border-zinc-500"
+                  >
+                    {gwEditorOpen ? "收起" : "切换网关"}
+                  </button>
+                </div>
+
+                {/* Live Primitive Support derived from Surface toggles */}
+                <div className="flex flex-wrap items-center gap-1 text-[10px]">
+                  <span className="text-zinc-500">本壳上报原语：</span>
+                  {hostShellManifest.supportedPrimitives.length > 0 ? (
+                    hostShellManifest.supportedPrimitives.map((p) => (
+                      <span
+                        key={p}
+                        className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-zinc-300"
+                      >
+                        {p}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-zinc-500">纯文本模式（全部卡片已关闭）</span>
+                  )}
+                </div>
+
+                {/* All Registered Host Shells on this Gateway */}
+                {connectedShells.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1 border-t border-zinc-800/80 pt-2 text-[10px]">
+                    <span className="text-zinc-500">
+                      已接入本内核的外壳（{connectedShells.length}）：
+                    </span>
+                    {connectedShells.map((sh) => (
+                      <span
+                        key={sh.manifest.id}
+                        className={`rounded-full border px-2 py-0.5 font-mono ${
+                          sh.manifest.id === hostShellManifest.id
+                            ? "border-[#FF4D2A]/45 bg-[#FF4D2A]/10 text-[#FF866B]"
+                            : "border-zinc-800 bg-zinc-900 text-zinc-300"
+                        }`}
+                      >
+                        {sh.manifest.id} ({sh.manifest.platform})
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {gwEditorOpen && (
+                  <div className="space-y-2 border-t border-zinc-800 pt-2.5">
+                    <input
+                      type="text"
+                      value={gwUrlDraft}
+                      onChange={(e) => setGwUrlDraft(e.target.value)}
+                      placeholder="留空用内置网关，或填独立网关如 http://127.0.0.1:3098"
+                      className="w-full rounded-xl border border-zinc-800 bg-[#111114] px-2.5 py-1.5 font-mono text-[11px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-zinc-500"
+                    />
+                    <input
+                      type="password"
+                      value={gwTokenDraft}
+                      onChange={(e) => setGwTokenDraft(e.target.value)}
+                      placeholder="远端网关访问 Token（本机 127.0.0.1 可留空）"
+                      className="w-full rounded-xl border border-zinc-800 bg-[#111114] px-2.5 py-1.5 text-[11px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-zinc-500"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={gwTesting}
+                        onClick={() => handleSaveGatewayConnection(false)}
+                        className="rounded-lg bg-[#FF4D2A] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#ff5e3d] disabled:opacity-40"
+                      >
+                        {gwTesting ? "握手中…" : "测试握手并切换"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={gwTesting}
+                        onClick={() => handleSaveGatewayConnection(true)}
+                        className="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-[11px] text-zinc-300 hover:border-zinc-500"
+                      >
+                        恢复内置网关
+                      </button>
+                    </div>
+                    {gwFeedback && (
+                      <p
+                        className={`text-[10.5px] ${
+                          gwFeedback.kind === "ok" ? "text-emerald-400" : "text-red-400"
+                        }`}
+                      >
+                        {gwFeedback.text}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+
               <div className="rounded-2xl border border-zinc-800 bg-[#09090B] px-3 py-2.5 text-[11px] leading-relaxed text-zinc-300">
                 <strong className="font-semibold text-[#FF7A5E]">实时热切换：</strong>
                 Surface 层的每个原子交互模块均按 5 大原语插件化。切换版式或开关组件时，
                 <strong className="font-semibold text-zinc-100">
-                  页面上已有的历史卡片会立刻实时变形，无需重跑大模型。
+                  页面上已有的历史卡片会立刻实时变形，同时自动重新向内核上报本壳支持的原语清单。
                 </strong>
               </div>
 

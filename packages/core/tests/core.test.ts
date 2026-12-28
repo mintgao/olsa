@@ -621,4 +621,41 @@ describe("@olsa/core Layer-1 Universal MCP & Agent Plugin Bus", () => {
     expect(card.items[0].bookingUrl).toBe("https://kiwi.com/u/r7gbgjzggp");
     expect(card.items[1].bookingUrl).toBeUndefined();
   });
+
+  test("compileSystemPrompt adapts dynamically to pluggable HostShellManifest (Web vs CLI shell)", () => {
+    const reg = new PluginRegistry({ llm: DUMMY_LLM, pluginConfigs: {} });
+
+    const cliPrompt = compileSystemPrompt({
+      registry: reg,
+      sessionState: createEmptySessionState(),
+      hostShell: {
+        id: "shell.cli.minimal",
+        name: "OLSA Minimal CLI Shell",
+        version: "0.3.0",
+        platform: "cli",
+        protocolVersion: "0.3",
+        supportedPrimitives: [],
+        clientCapabilities: [],
+        renderHints: { compactText: true, supportsInteractiveCards: false },
+      },
+    });
+    expect(cliPrompt).toContain("shell.cli.minimal");
+    expect(cliPrompt).toContain("当前外壳无法渲染交互卡片");
+
+    const webNoPlacePrompt = compileSystemPrompt({
+      registry: reg,
+      sessionState: createEmptySessionState(),
+      hostShell: {
+        id: "shell.web.surface",
+        name: "OLSA Web Surface",
+        version: "0.3.0",
+        platform: "web",
+        protocolVersion: "0.3",
+        supportedPrimitives: ["offer", "route", "state", "gap"],
+        clientCapabilities: ["olsa.context.location.gps"],
+        renderHints: { supportsInteractiveCards: true },
+      },
+    });
+    expect(webNoPlacePrompt).toContain("关闭了 Place 地点卡");
+  });
 });

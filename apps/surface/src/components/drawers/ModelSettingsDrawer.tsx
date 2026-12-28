@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, KeyRound, X } from "lucide-react";
 import type { LLMProvider, MaskedLLMConfig } from "@olsa/core";
+import { gatewayFetch } from "@/shell/gateway-client";
 import ModelPicker from "../ModelPicker";
 
 const PRESETS: Array<{
@@ -41,7 +42,7 @@ export default function ModelSettingsDrawer({
 
   useEffect(() => {
     if (!open) return;
-    fetch("/api/config")
+    gatewayFetch("config")
       .then((r) => r.json())
       .then((d: { llm?: MaskedLLMConfig }) => {
         if (!d.llm) return;
@@ -59,7 +60,7 @@ export default function ModelSettingsDrawer({
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/config", {
+      const res = await gatewayFetch("config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -13,6 +13,7 @@ import type {
   SessionState,
 } from "../schema/domain";
 import type { ExternalExtensionConfig } from "../schema/external";
+import type { HostShellManifest } from "../schema/shell";
 import type { StreamEvent, TurnTelemetry } from "../schema/telemetry";
 import { cloneSessionState } from "../state/session-state";
 import { runLLMTurn, type AgentMessage } from "./llm-client";
@@ -26,6 +27,7 @@ export interface RunOlsaHarnessParams {
   llm: LLMConfig;
   registry: PluginRegistry;
   externalExtensions?: ExternalExtensionConfig[];
+  hostShell?: HostShellManifest | null;
   history: Array<{ role: "user" | "assistant"; content: string }>;
   anchor?: LocationAnchor | null;
   sessionState?: SessionState | null;
@@ -98,6 +100,7 @@ export async function runOlsaHarness(params: RunOlsaHarnessParams): Promise<void
     sessionState,
     anchor: params.anchor,
     externalExtensions,
+    hostShell: params.hostShell,
   });
 
   const messages: AgentMessage[] = [

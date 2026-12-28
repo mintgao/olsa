@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BrainCircuit, Check, PlugZap, X } from "lucide-react";
+import { gatewayFetch } from "@/shell/gateway-client";
 
 interface MemoryDrawerProps {
   open: boolean;
@@ -20,7 +21,7 @@ export default function MemoryDrawer({
 
   useEffect(() => {
     if (!open) return;
-    fetch("/api/profile")
+    gatewayFetch("profile")
       .then((r) => r.json())
       .then((d: { content?: string }) => {
         if (typeof d.content === "string") setContent(d.content);
@@ -33,7 +34,7 @@ export default function MemoryDrawer({
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await fetch("/api/profile", {
+      const res = await gatewayFetch("profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content }),

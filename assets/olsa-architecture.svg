@@ -152,37 +152,45 @@
   <text x="74" y="756" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">贴入 GitHub 仓库或 MCP URL（Kiwi 机票 / Trip.com / 高德官方 MCP），自动载入 SKILL.md 与工具</text>
 
   <!-- ========================================================= -->
-  <!-- BAND 3 RIGHT: SURFACE UI PLUGINS                          -->
+  <!-- BAND 3 RIGHT: PLUGGABLE HOST SHELLS & SURFACE UI          -->
   <!-- ========================================================= -->
   <rect x="656" y="508" width="584" height="278" rx="16" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
-  <rect x="674" y="524" width="6" height="16" rx="3" fill="#FAFAFA"/>
-  <text x="690" y="537" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'SF Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.4">04 · SURFACE UI PLUGINS（按原语热插拔）</text>
+  <rect x="674" y="524" width="6" height="16" rx="3" fill="#FF4D2A"/>
+  <text x="690" y="537" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, 'SF Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.4">04 · PLUGGABLE HOST SHELLS（外壳本身也可插拔）</text>
 
-  <!-- Surface Slot Rows -->
-  <rect x="674" y="556" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
-  <circle cx="690" cy="574" r="3.5" fill="#FF4D2A"/>
-  <text x="702" y="578" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.card.place</text>
-  <text x="836" y="578" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">B 版整行横滑画廊 · A 版左图右文 · 极简轻条</text>
+  <!-- Gateway Handshake Strip -->
+  <rect x="674" y="554" width="548" height="32" rx="9" fill="#18181B" stroke="#FF4D2A" stroke-opacity="0.45"/>
+  <text x="688" y="574" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">@olsa/gateway · POST /v1/handshake + NDJSON /v1/chat</text>
 
-  <rect x="674" y="600" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
-  <circle cx="690" cy="618" r="3.5" fill="#FF4D2A"/>
-  <text x="702" y="622" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.card.offer</text>
-  <text x="836" y="622" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">交互式报价/机票比价卡（排序筛选）+ 酒店四层卡</text>
+  <!-- Multi-Shell Pills -->
+  <rect x="674" y="594" width="176" height="36" rx="10" fill="#09090B" stroke="#FF4D2A" stroke-opacity="0.5"/>
+  <circle cx="688" cy="612" r="3.5" fill="#FF4D2A"/>
+  <text x="699" y="616" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700">Web 外壳 (Surface)</text>
 
-  <rect x="674" y="644" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
-  <circle cx="690" cy="662" r="3.5" fill="#FAFAFA"/>
-  <text x="702" y="666" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.card.route</text>
-  <text x="836" y="666" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">防折返矢量行程卡（逐段耗时 + 天气 + 雨天备选）</text>
+  <rect x="860" y="594" width="176" height="36" rx="10" fill="#09090B" stroke="#3F3F46"/>
+  <circle cx="874" cy="612" r="3.5" fill="#FAFAFA"/>
+  <text x="885" y="616" fill="#D4D4D8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600">CLI 外壳 (80行示例)</text>
 
-  <rect x="674" y="688" width="548" height="36" rx="10" fill="#09090B" stroke="#27272A"/>
-  <circle cx="690" cy="706" r="3.5" fill="#FAFAFA"/>
-  <text x="702" y="710" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.chrome.state</text>
-  <text x="836" y="710" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">端侧位置锚点条（GPS/手动）+ 多轮账本条（P4）</text>
+  <rect x="1046" y="594" width="176" height="36" rx="10" fill="#09090B" stroke="#27272A" stroke-dasharray="4 3"/>
+  <circle cx="1060" cy="612" r="3.5" fill="#71717A"/>
+  <text x="1071" y="616" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">iOS / IM / 车机外壳</text>
 
-  <rect x="674" y="732" width="548" height="38" rx="10" fill="#09090B" stroke="#27272A"/>
-  <circle cx="690" cy="751" r="3.5" fill="#A1A1AA"/>
-  <text x="702" y="755" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">ui.chrome.meta</text>
-  <text x="836" y="755" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">过程折叠条（单行极简 / 展开）+ 能力自省升级卡</text>
+  <!-- Atomic Surface Slots inside Shell -->
+  <rect x="674" y="638" width="548" height="28" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="688" y="656" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">ui.card.place</text>
+  <text x="822" y="656" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">B 版整行横滑画廊 · A 版左图右文 · 极简轻条</text>
+
+  <rect x="674" y="672" width="548" height="28" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="688" y="690" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">ui.card.offer</text>
+  <text x="822" y="690" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">交互式报价/机票比价卡（排序筛选）+ 酒店四层卡</text>
+
+  <rect x="674" y="706" width="548" height="28" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="688" y="724" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">ui.card.route</text>
+  <text x="822" y="724" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">防折返矢量行程卡（逐段耗时 + 天气 + 雨天备选）</text>
+
+  <rect x="674" y="740" width="548" height="30" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="688" y="759" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">ui.chrome.*</text>
+  <text x="822" y="759" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">端侧位置锚点条 · P4 账本条 · 过程折叠条 · 自省卡</text>
 
   <!-- Footer -->
   <text x="640" y="806" text-anchor="middle" fill="#52525B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">OLSA · OPEN LOCAL SERVICE AGENT · MODULAR BY DESIGN · MIT LICENSE</text>

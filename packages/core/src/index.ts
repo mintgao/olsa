@@ -1,6 +1,7 @@
 export * from "./schema/domain";
 export * from "./schema/config";
 export * from "./schema/external";
+export * from "./schema/shell";
 export * from "./schema/telemetry";
 export * from "./plugin/types";
 export * from "./constitution/pillars";

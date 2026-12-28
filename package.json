@@ -1,17 +1,19 @@
 {
-  "name": "project-beijing-olsa",
-  "version": "0.1.0",
+  "name": "olsa",
+  "version": "0.3.0",
   "private": true,
-  "description": "OLSA (Open Local Service Agent) — A pluggable, capability-aware local service agent kernel & flagship Surface client.",
+  "description": "OLSA (Open Local Service Agent) — Everything-pluggable local service agent kernel, headless gateway & multi-shell ecosystem.",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
+    "gateway": "bun --cwd packages/gateway start",
     "dev": "bun --cwd apps/surface dev",
     "build": "bun --cwd apps/surface build",
     "start": "bun --cwd apps/surface start",
-    "typecheck": "bun --cwd packages/core typecheck && bun --cwd packages/plugins-builtin typecheck && bun --cwd apps/surface typecheck",
+    "shell:cli": "bun run examples/cli-shell.ts",
+    "typecheck": "bun --cwd packages/core typecheck && bun --cwd packages/plugins-builtin typecheck && bun --cwd packages/gateway typecheck && bun --cwd apps/surface typecheck",
     "test": "bun test packages/core/tests"
   },
   "devDependencies": {

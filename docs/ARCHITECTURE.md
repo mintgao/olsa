@@ -1,6 +1,6 @@
-# OLSA Architecture Specification (`v0.2 · Project Beijing`)
+# OLSA Architecture Specification (`v0.3 · Project Beijing`)
 
-> **Core Thesis**: Generic agent frameworks connect models, tools, and UIs only through raw text, creating an $M \times N \times K$ integration tangle. OLSA introduces a thin, domain-native **5-Primitive Intermediate Representation (Domain IR)** so that **Brain**, **Capabilities (Server + Client + Open MCP)**, and **Surface UI** evolve independently ($M + N + K$).
+> **Core Thesis**: Generic agent frameworks connect models, tools, and clients only through raw text, creating an M × N × K integration tangle. OLSA introduces a thin, domain-native **5-Primitive Intermediate Representation (Domain IR)** and a headless **Gateway + Host Shell Handshake Protocol** so that **Brain**, **Capabilities (Server + Client + Open MCP)**, and **Host Shells (Web / CLI / iOS / IM / CarPlay)** evolve independently (M + N + K).
 
 ---
 
@@ -10,9 +10,10 @@
 
 | Layer | Package | Owns | Explicitly Forbidden |
 | :--- | :--- | :--- | :--- |
-| **Core Brain** | `@olsa/core` | 4-Pillar Constitution, 5 Canonical Primitives, `SessionState`, `PluginRegistry` (Region / Tier / Runtime router), Layer-1 Streamable HTTP MCP Bus, Dynamic Prompt Compiler, Harness, Hybrid Semantic Critic | Hardcoding any vendor (`amap`, `google`, `kiwi`, `trip`, etc.), rendering UI, touching host filesystem directly |
+| **Core Brain** | `@olsa/core` | 4-Pillar Constitution, 5 Canonical Primitives, `HostShellManifest`, `SessionState`, `PluginRegistry` (Region / Tier / Runtime router), Layer-1 Streamable HTTP MCP Bus, Dynamic Prompt Compiler, Harness, Hybrid Semantic Critic | Hardcoding any vendor (`amap`, `google`, `kiwi`, `trip`, etc.), rendering UI, touching host filesystem directly |
 | **Capability Ecosystem** | `@olsa/plugins-builtin` + External MCPs + Community Plugins | Implementing standardized capabilities (`runtime: "server" \| "client"`) targeting one or more primitives, OR plugging in zero-adapter Streamable HTTP MCP / Agent Plugins v1 | Mutating kernel state directly or spoofing core tool names |
-| **Surface UI** | `apps/surface` | Atomic UI plugins bound 1-to-1 to the 5 Primitives (`ui.card.place`, `ui.card.offer`, `ui.card.hotel`, `ui.card.itinerary`, `ui.chrome.location`, `ui.chrome.session_ledger`, `ui.trace.tool_calls`, `ui.card.capability_radar`), live hot-swapping, local `.data/` storage | Hardcoding vendor-specific config forms or binding UI layout to a single data provider |
+| **Headless Gateway** | `@olsa/gateway` | Standalone HTTP/NDJSON daemon (`POST /v1/handshake`, `POST /v1/chat`, `/v1/plugins`, `/v1/config`), shell registry (`shells.json`), token auth & CORS, local `.data/` persistence, scoping `runtime: "client"` plugins to each shell's declared `clientCapabilities` | Containing any HTML/React/UI code or assuming a specific client platform |
+| **Pluggable Host Shells** | `apps/surface` (`shell.web.surface`), `examples/cli-shell.ts` (`shell.cli.minimal`), future iOS SwiftUI / IM Bot / CarPlay | Declaring `HostShellManifest` on boot, mapping the 5 Primitives to platform-native UX (Web cards, CLI ANSI blocks, SwiftUI views), supplying client device sensors (`gps`, `camera`, `haptics`), and hot-swapping Gateway endpoints | Running agent loops, storing API keys, or hardcoding vendor-specific config forms |
 
 ---
 
@@ -42,20 +43,44 @@ flowchart TB
         C5["Client Sensors (GPS / Manual / Profile)"] --> S
     end
 
-    subgraph UI["Surface UI Plugins (Hot-Swappable)"]
-        U1["ui.card.place (Swipe Gallery B / Media-Left A / Compact)"]
-        U2["ui.card.offer & ui.card.hotel"]
-        U3["ui.card.itinerary"]
-        U4["ui.chrome.location & ui.chrome.session_ledger"]
-        U5["ui.trace.tool_calls & ui.card.capability_radar"]
+    subgraph GW["Headless Gateway (@olsa/gateway)"]
+        H["/v1/handshake (HostShellManifest) · /v1/chat (NDJSON)"]
     end
 
-    P --> U1
-    O --> U2
-    R --> U3
-    S --> U4
-    G --> U5
+    subgraph Shells["Pluggable Host Shells (Everything-Pluggable Clients)"]
+        U1["shell.web.surface · Web UI (6 Atomic Surface Slots)"]
+        U2["shell.cli.minimal · Terminal ANSI Shell"]
+        U3["shell.ios.swiftui · Native iOS (CoreLocation + MapKit)"]
+        U4["shell.im.bot / CarPlay · Any HTTP+NDJSON Client"]
+    end
+
+    P --> H
+    O --> H
+    R --> H
+    S --> H
+    G --> H
+    H --> U1
+    H --> U2
+    H --> U3
+    H --> U4
 ```
+
+---
+
+## 2.5 Headless Gateway & Pluggable Host Shell Protocol (`v0.3`)
+
+In OLSA, **even the client itself is just a pluggable shell**:
+
+1. **Shell Handshake (`POST /v1/handshake`)**: Any client (Web, CLI, iOS, IM Bot, CarPlay) connects to `@olsa/gateway` and declares a `HostShellManifest` listing:
+   - `supportedPrimitives`: Which of the 5 Primitives (`place | offer | route | state | gap`) this shell can render natively.
+   - `clientCapabilities`: Which `runtime: "client"` device sensors this shell can supply (`location.gps`, `location.manual`, `camera`, `haptics`, etc.).
+   - `uiSlots`: Atomic UI modules currently enabled inside the shell.
+2. **Dynamic Brain Adaptation**: `@olsa/core`'s prompt compiler reads `hostShell` on every turn:
+   - When a shell turns off `place` or `offer` cards (or is a text-only CLI/IM shell), the Brain automatically shifts into complete, self-contained prose with inline addresses, prices, and verbatim links instead of relying on hidden interactive cards.
+   - `@olsa/gateway` automatically scopes `runtime: "client"` device plugins (e.g. GPS) to what the active shell actually supports.
+3. **Zero-Friction Local & Remote Deployment**: `apps/surface` can either embed `@olsa/gateway` in-process (zero-config `bun run start`) or point live to any standalone `@olsa/gateway` daemon (`bun run gateway` on `:3098`, or a Tailscale/Cloud host) via the inline Gateway Switcher in the Surface drawer.
+
+See [`docs/SHELL_PROTOCOL.md`](./SHELL_PROTOCOL.md) for the full wire contract, JSON schemas, and SwiftUI / CLI client examples.
 
 ---
 

@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import type { HotelAccCard } from "@olsa/core";
+import { gatewayFetch } from "@/shell/gateway-client";
 
 interface HotelAccCardViewProps {
   card: HotelAccCard;
@@ -37,7 +38,7 @@ export default function HotelAccCardView({ card, onRecompare }: HotelAccCardView
   const handleMacHandoff = async (url: string) => {
     setHandoffToast("正在唤起 Mac Chrome…");
     try {
-      const res = await fetch("/api/browser-handoff", {
+      const res = await gatewayFetch("browser-handoff", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),

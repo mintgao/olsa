@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Copy, QrCode, Smartphone, X } from "lucide-react";
+import { gatewayFetch } from "@/shell/gateway-client";
 
 interface QrShareDrawerProps {
   open: boolean;
@@ -9,17 +10,24 @@ interface QrShareDrawerProps {
 }
 
 export default function QrShareDrawer({ open, onClose }: QrShareDrawerProps) {
-  const [info, setInfo] = useState<{ url: string | null; qrSvg: string | null }>({
+  const [info, setInfo] = useState<{
+    url: string | null;
+    gatewayUrl?: string | null;
+    qrSvg: string | null;
+  }>({
     url: null,
+    gatewayUrl: null,
     qrSvg: null,
   });
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!open) return;
-    fetch("/api/mobile-access")
+    gatewayFetch("mobile-access")
       .then((r) => r.json())
-      .then((d: { url: string | null; qrSvg: string | null }) => setInfo(d))
+      .then((d: { url: string | null; gatewayUrl?: string | null; qrSvg: string | null }) =>
+        setInfo(d)
+      )
       .catch(() => {});
   }, [open]);
 

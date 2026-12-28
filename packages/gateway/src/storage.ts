@@ -7,19 +7,33 @@ import {
   type CapabilityWishlistEntry,
   type ExternalExtensionConfig,
   type ExternalExtensionStatusView,
+  type HostShellManifest,
   type LLMConfig,
   type MaskedLLMConfig,
   type OlsaWorkspaceConfig,
-  type PluginUserConfig,
+  type RegisteredShellRecord,
   type SurfaceSlotPreference,
 } from "@olsa/core";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
-const CONFIG_FILE = path.join(DATA_DIR, "olsa-config.json");
-const PROFILE_FILE = path.join(DATA_DIR, "taste-profile.md");
-const WISHLIST_FILE = path.join(DATA_DIR, "capability-wishlist.json");
-const MOBILE_URL_FILE = path.join(DATA_DIR, "mobile-url.txt");
-const MOBILE_QR_FILE = path.join(DATA_DIR, "mobile-access.svg");
+export function resolveOlsaDataDir(): string {
+  if (process.env.OLSA_DATA_DIR?.trim()) {
+    return path.resolve(process.env.OLSA_DATA_DIR.trim());
+  }
+  const cwd = process.cwd();
+  const candidates = [
+    path.join(cwd, ".data"),
+    path.join(cwd, "apps/surface/.data"),
+    path.resolve(cwd, "../../apps/surface/.data"),
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(path.join(c, "olsa-config.json"))) return c;
+  }
+  return path.join(cwd, ".data");
+}
+
+function dataFile(name: string): string {
+  return path.join(resolveOlsaDataDir(), name);
+}
 
 export const DEFAULT_WORKSPACE_CONFIG: OlsaWorkspaceConfig = {
   llm: {
@@ -58,28 +72,31 @@ export const DEFAULT_TASTE_PROFILE = `# 我的本地生活与旅行偏好档案
 - 受阻预案：遇雨天、闭馆或排队 >45 分钟时，顺手给 10 分钟步行内的平替
 `;
 
-function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+function ensureDataDir(): string {
+  const dir = resolveOlsaDataDir();
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   }
+  return dir;
 }
 
 function writeAtomic(filePath: string, content: string, mode = 0o600) {
   ensureDataDir();
-  const tmp = `${filePath}.tmp.${Date.now()}`;
+  const tmp = `${filePath}.tmp.${Date.now()}.${Math.random().toString(36).slice(2, 6)}`;
   fs.writeFileSync(tmp, content, { mode });
   fs.renameSync(tmp, filePath);
 }
 
 export function readWorkspaceConfig(): OlsaWorkspaceConfig {
   ensureDataDir();
-  if (!fs.existsSync(CONFIG_FILE)) {
-    writeAtomic(CONFIG_FILE, JSON.stringify(DEFAULT_WORKSPACE_CONFIG, null, 2));
+  const cfgFile = dataFile("olsa-config.json");
+  if (!fs.existsSync(cfgFile)) {
+    writeAtomic(cfgFile, JSON.stringify(DEFAULT_WORKSPACE_CONFIG, null, 2));
     return structuredClone(DEFAULT_WORKSPACE_CONFIG);
   }
   try {
     const raw = JSON.parse(
-      fs.readFileSync(CONFIG_FILE, "utf-8")
+      fs.readFileSync(cfgFile, "utf-8")
     ) as Partial<OlsaWorkspaceConfig>;
     return {
       llm: {
@@ -112,7 +129,7 @@ export function writeLLMConfig(partial: Partial<LLMConfig>): OlsaWorkspaceConfig
       model: (partial.model ?? current.llm.model).trim(),
     },
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -148,7 +165,7 @@ export function updatePluginConfig(
       },
     },
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -168,7 +185,7 @@ export function updateSurfaceSlotPreference(
       },
     },
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -180,14 +197,14 @@ export function dismissCapabilityGap(gapId: string): OlsaWorkspaceConfig {
     ...current,
     dismissedGapIds: [...set],
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
 export function resetDismissedGaps(): OlsaWorkspaceConfig {
   const current = readWorkspaceConfig();
   const next: OlsaWorkspaceConfig = { ...current, dismissedGapIds: [] };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -207,7 +224,7 @@ export function upsertExternalExtension(
     ...current,
     externalExtensions: [ext, ...filtered],
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -222,7 +239,7 @@ export function toggleExternalExtension(
       item.id === id ? { ...item, enabled } : item
     ),
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -232,7 +249,7 @@ export function removeExternalExtension(id: string): OlsaWorkspaceConfig {
     ...current,
     externalExtensions: current.externalExtensions.filter((item) => item.id !== id),
   };
-  writeAtomic(CONFIG_FILE, JSON.stringify(next, null, 2));
+  writeAtomic(dataFile("olsa-config.json"), JSON.stringify(next, null, 2));
   return next;
 }
 
@@ -249,16 +266,17 @@ export function getMaskedLLMConfig(): MaskedLLMConfig {
 
 export function readTasteProfile(): string {
   ensureDataDir();
-  if (!fs.existsSync(PROFILE_FILE)) {
-    writeAtomic(PROFILE_FILE, DEFAULT_TASTE_PROFILE);
+  const profileFile = dataFile("taste-profile.md");
+  if (!fs.existsSync(profileFile)) {
+    writeAtomic(profileFile, DEFAULT_TASTE_PROFILE);
     return DEFAULT_TASTE_PROFILE;
   }
-  return fs.readFileSync(PROFILE_FILE, "utf-8");
+  return fs.readFileSync(profileFile, "utf-8");
 }
 
 export function writeTasteProfile(content: string): string {
   const clean = content.replace(/\r\n/g, "\n").trim() + "\n";
-  writeAtomic(PROFILE_FILE, clean);
+  writeAtomic(dataFile("taste-profile.md"), clean);
   return clean;
 }
 
@@ -278,20 +296,23 @@ export function appendTasteProfile(section: string, note: string): string {
 }
 
 export function readMobileAccessInfo(): { url: string | null; qrSvg: string | null } {
-  const url = fs.existsSync(MOBILE_URL_FILE)
-    ? fs.readFileSync(MOBILE_URL_FILE, "utf-8").trim() || null
+  const urlFile = dataFile("mobile-url.txt");
+  const qrFile = dataFile("mobile-access.svg");
+  const url = fs.existsSync(urlFile)
+    ? fs.readFileSync(urlFile, "utf-8").trim() || null
     : null;
-  const qrSvg = fs.existsSync(MOBILE_QR_FILE)
-    ? fs.readFileSync(MOBILE_QR_FILE, "utf-8") || null
+  const qrSvg = fs.existsSync(qrFile)
+    ? fs.readFileSync(qrFile, "utf-8") || null
     : null;
   return { url, qrSvg };
 }
 
 export function readCapabilityWishlist(): CapabilityWishlistEntry[] {
+  const wishlistFile = dataFile("capability-wishlist.json");
   ensureDataDir();
-  if (!fs.existsSync(WISHLIST_FILE)) return [];
+  if (!fs.existsSync(wishlistFile)) return [];
   try {
-    const parsed = JSON.parse(fs.readFileSync(WISHLIST_FILE, "utf-8"));
+    const parsed = JSON.parse(fs.readFileSync(wishlistFile, "utf-8"));
     return Array.isArray(parsed) ? (parsed as CapabilityWishlistEntry[]) : [];
   } catch {
     return [];
@@ -303,52 +324,83 @@ export function recordCapabilityWishlist(
   userQuery: string
 ): CapabilityWishlistEntry[] {
   const list = readCapabilityWishlist();
-  const nowIso = new Date().toISOString();
-  const cleanQuery = userQuery.trim().slice(0, 90);
+  const byId = new Map<string, CapabilityWishlistEntry>(
+    list.map((item) => [item.gapId, item])
+  );
+  const now = new Date().toISOString();
+  const cleanQuery = userQuery.trim().slice(0, 80);
 
+  let changed = false;
   for (const s of suggestions) {
     if (s.installKind !== "community_roadmap") continue;
-    const title = (s.wishlistTitle || s.targetPluginName).trim();
-    const idx = list.findIndex(
-      (e) => e.gapId === s.gapId || e.title.toLowerCase() === title.toLowerCase()
-    );
-    if (idx >= 0) {
-      const existing = list[idx];
+    changed = true;
+    const existing = byId.get(s.gapId);
+    if (existing) {
       const nextSamples = cleanQuery
-        ? Array.from(new Set([cleanQuery, ...existing.sampleQueries])).slice(0, 4)
+        ? [cleanQuery, ...existing.sampleQueries.filter((q) => q !== cleanQuery)].slice(0, 3)
         : existing.sampleQueries;
-      list[idx] = {
+      byId.set(s.gapId, {
         ...existing,
+        title: s.wishlistTitle || existing.title,
         lastGapSummary: s.gapSummary,
         upgradeBenefit: s.upgradeBenefit,
         hitCount: existing.hitCount + 1,
-        lastSeenAt: nowIso,
+        lastSeenAt: now,
         sampleQueries: nextSamples,
-      };
+      });
     } else {
-      list.push({
+      byId.set(s.gapId, {
         gapId: s.gapId,
-        title,
+        title: s.wishlistTitle || s.targetPluginName,
         slot: s.slot,
         pillarId: s.pillarId,
         pillarLabel: s.pillarLabel,
         lastGapSummary: s.gapSummary,
         upgradeBenefit: s.upgradeBenefit,
         hitCount: 1,
-        lastSeenAt: nowIso,
+        lastSeenAt: now,
         sampleQueries: cleanQuery ? [cleanQuery] : [],
       });
     }
   }
 
-  list.sort((a, b) => b.hitCount - a.hitCount || b.lastSeenAt.localeCompare(a.lastSeenAt));
-  const trimmed = list.slice(0, 30);
-  writeAtomic(WISHLIST_FILE, JSON.stringify(trimmed, null, 2));
-  return trimmed;
+  const next = [...byId.values()].sort(
+    (a, b) => b.hitCount - a.hitCount || b.lastSeenAt.localeCompare(a.lastSeenAt)
+  );
+  if (changed) {
+    writeAtomic(dataFile("capability-wishlist.json"), JSON.stringify(next, null, 2));
+  }
+  return next;
 }
 
 export function removeWishlistEntry(gapId: string): CapabilityWishlistEntry[] {
-  const next = readCapabilityWishlist().filter((e) => e.gapId !== gapId);
-  writeAtomic(WISHLIST_FILE, JSON.stringify(next, null, 2));
+  const next = readCapabilityWishlist().filter((item) => item.gapId !== gapId);
+  writeAtomic(dataFile("capability-wishlist.json"), JSON.stringify(next, null, 2));
+  return next;
+}
+
+/* ---------------- Registered Host Shells Ledger ---------------- */
+
+export function readRegisteredShells(): RegisteredShellRecord[] {
+  const file = dataFile("shells.json");
+  ensureDataDir();
+  if (!fs.existsSync(file)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, "utf-8"));
+    return Array.isArray(parsed) ? (parsed as RegisteredShellRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function recordHostShellHandshake(
+  manifest: HostShellManifest
+): RegisteredShellRecord[] {
+  const list = readRegisteredShells().filter((r) => r.manifest.id !== manifest.id);
+  const next: RegisteredShellRecord[] = [
+    { manifest, lastSeenAt: new Date().toISOString() },
+    ...list,
+  ].slice(0, 12);
+  writeAtomic(dataFile("shells.json"), JSON.stringify(next, null, 2));
   return next;
 }
